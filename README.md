@@ -14,7 +14,7 @@ Scripts de JavaScript para borrar conversaciones en lote desde la web de ChatGPT
 | Servicio y vista | Script | Alcance |
 | --- | --- | --- |
 | [ChatGPT](https://chatgpt.com/) con la barra lateral abierta | [`delete_chatgpt_chats.js`](delete_chatgpt_chats.js) | Recorre el historial de la barra lateral. Omite el chat abierto y los fijados que detecta. Usa la interfaz en inglés. |
-| [Claude · Recientes](https://claude.ai/recents) | [`delete_claude_chats.js`](delete_claude_chats.js) | Borra hasta 1.000 chats listados por ejecución. Usa la interfaz en inglés. |
+| [Claude](https://claude.ai/) con **Chats and tasks** desplegado en la barra lateral, o con la tabla de [Recientes](https://claude.ai/recents) abierta | [`delete_claude_chats.js`](delete_claude_chats.js) | Borra hasta 1.000 chats por ejecución. En la barra lateral actúa sobre los chats de la lista de recientes. Usa la interfaz en inglés. |
 | [Gemini](https://gemini.google.com/app) con **Recientes** abierto | [`delete_gemini_chats.js`](delete_gemini_chats.js) | Borra los chats que aparecen en la barra lateral, incluidos los fijados si están en la lista. |
 
 El script de ChatGPT confirma cada borrado con la selección de archivos que venga marcada en el diálogo. Si quieres conservar esos archivos, usa el borrado manual y revisa la casilla. [Ayuda de ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt).
