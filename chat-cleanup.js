@@ -13,7 +13,7 @@
   const providers = {
     "chatgpt.com": {
       name: "ChatGPT",
-      locationHint: "Abre la barra lateral. Desplázate por el historial y actualiza la lista para ver más chats.",
+      locationHint: "Open the sidebar. Scroll through your history and refresh the list to see more chats.",
       rows: "[data-sidebar-chatgpt-conversation-key]",
       link: 'a[href*="/c/"]',
       menuButton: 'button[aria-label="Chat actions"], button[aria-label="Acciones del chat"], button[data-testid$="-options"]',
@@ -23,7 +23,7 @@
     },
     "claude.ai": {
       name: "Claude",
-      locationHint: "Despliega Chats and tasks o abre la tabla de Recientes.",
+      locationHint: "Expand Chats and tasks or open the Recents table.",
       rows: 'nav[data-nav-list] [data-recents-list] li[data-row-key^="chat:"]:has(> a[data-row-main-button][href^="/chat/"])',
       table: claudeTable,
       link: 'a[data-primary], a[data-row-main-button][href^="/chat/"]',
@@ -33,7 +33,7 @@
     },
     "gemini.google.com": {
       name: "Gemini",
-      locationHint: "Abre la barra lateral y despliega Recientes.",
+      locationHint: "Open the sidebar and expand Recent.",
       rows: 'gem-nav-list-item[data-test-id="conversation"]',
       link: 'a[href^="/app/"]',
       title: '[data-test-id="conversation-title"], .conversation-title, .gds-label-l',
@@ -48,7 +48,7 @@
   const domain = location.hostname;
   const provider = Object.hasOwn(providers, domain) ? providers[domain] : null;
   if (!provider) {
-    console.warn("Abre ChatGPT, Claude o Gemini para usar el panel de limpieza.");
+    console.warn("Open ChatGPT, Claude, or Gemini to use the cleanup panel.");
     return;
   }
 
@@ -84,7 +84,7 @@
 
       const title = label(link || (provider.title && row.querySelector(provider.title)) || row);
       const key = chatKey(row, link);
-      if (!chats.has(key)) chats.set(key, { key, row, title: title || "Chat sin título" });
+      if (!chats.has(key)) chats.set(key, { key, row, title: title || "Untitled chat" });
     }
     return [...chats.values()];
   }
@@ -148,10 +148,10 @@
     const menuButton = await waitFor(() => {
       const button = chat.row.querySelector(provider.menuButton);
       return actionable(button) ? button : null;
-    }, "El botón de opciones no aparece.", run);
+    }, "The chat options button did not appear.", run);
 
     if (menuButton.getAttribute("aria-expanded") === "true" || pageHasOpenConfirmation()) {
-      throw new Error("Cierra el menú o diálogo abierto y vuelve a intentarlo.");
+      throw new Error("Close the open menu or dialog and try again.");
     }
 
     if (provider.pointerMenu) {
@@ -166,16 +166,16 @@
       const menu = menuId && document.getElementById(menuId);
       const options = deleteItems(menu || document);
       return options.length === 1 ? options[0] : null;
-    }, "La opción de eliminar no aparece en el menú.", run);
+    }, "The Delete option did not appear in the menu.", run);
     item.click();
 
     const [button, dialog] = await waitFor(() => {
       const buttons = confirmationButtons();
       return buttons.size === 1 ? buttons.entries().next().value : null;
-    }, "El diálogo de confirmación no aparece.", run);
+    }, "The confirmation dialog did not appear.", run);
 
     if (provider.protectFiles && dialog.querySelector('input[type="checkbox"]:checked, [role="checkbox"][aria-checked="true"]')) {
-      throw new Error("El diálogo tiene una opción adicional marcada. Revísala antes de confirmar el borrado.");
+      throw new Error("Review the additional option selected in the dialog before confirming deletion.");
     }
 
     button.click();
@@ -190,12 +190,12 @@
       }
       absentSince ??= performance.now();
       return performance.now() - absentSince >= 150;
-    }, "Se envió la confirmación, pero el chat sigue en la lista o el diálogo sigue abierto. Revisa el historial.");
+    }, "Deletion was submitted. Check the chat list and any open confirmation dialog.");
   }
 
   const host = document.createElement("div");
   host.id = panelId;
-  host.setAttribute("lang", "es");
+  host.setAttribute("lang", "en");
   host.style.cssText = "all:initial!important;position:fixed!important;z-index:2147483647!important;inset:auto 16px 16px auto!important;max-width:calc(100vw - 32px)!important";
   const root = host.attachShadow({ mode: "open" });
   const style = document.createElement("style");
@@ -280,20 +280,20 @@
   }
 
   const all = element("input", { class: "all", type: "checkbox" });
-  const refresh = element("button", { class: "refresh", type: "button" }, "Actualizar");
+  const refresh = element("button", { class: "refresh", type: "button" }, "Refresh");
   const ui = {
     all,
     refresh,
-    close: element("button", { class: "close", type: "button", "aria-label": "Cerrar panel" }, "×"),
+    close: element("button", { class: "close", type: "button", "aria-label": "Close panel" }, "×"),
     toolbar: element("div", { class: "toolbar" },
-      element("label", {}, all, " Seleccionar todos"), refresh),
-    list: element("div", { class: "list", role: "group", "aria-label": "Chats detectados" }),
+      element("label", {}, all, " Select all"), refresh),
+    list: element("div", { class: "list", role: "group", "aria-label": "Detected chats" }),
     empty: element("p", { class: "empty", hidden: "" }, provider.locationHint),
     status: element("p", { class: "status", role: "status", "aria-live": "polite" }),
-    primary: element("button", { class: "primary", type: "button" }, "Borrar selección"),
-    stop: element("button", { class: "stop", type: "button", hidden: "" }, "Detener"),
+    primary: element("button", { class: "primary", type: "button" }, "Delete selected"),
+    stop: element("button", { class: "stop", type: "button", hidden: "" }, "Stop"),
   };
-  const heading = element("h2", { id: "heading", tabindex: "-1" }, "Limpiar chats");
+  const heading = element("h2", { id: "heading", tabindex: "-1" }, "Clean up chats");
   const header = element("header", {},
     element("div", {}, heading, element("p", { class: "provider" }, provider.name)),
     ui.close);
@@ -323,8 +323,8 @@
     showCheckState(ui.all);
     ui.all.disabled = chats.length === 0;
     ui.primary.disabled = count === 0;
-    ui.primary.textContent = count ? `Borrar ${count} ${count === 1 ? "chat" : "chats"}` : "Borrar selección";
-    report(`${chats.length} ${chats.length === 1 ? "chat detectado" : "chats detectados"} · ${count} en la selección`);
+    ui.primary.textContent = count ? `Delete ${count} ${count === 1 ? "chat" : "chats"}` : "Delete selected";
+    report(`${chats.length} ${chats.length === 1 ? "chat" : "chats"} found · ${count} selected`);
   }
 
   function renderChats() {
@@ -382,18 +382,18 @@
   ui.stop.addEventListener("click", () => {
     activeRun.stop = true;
     ui.stop.disabled = true;
-    report("Deteniendo el borrado…");
+    report("Stopping…");
   });
 
   ui.primary.addEventListener("click", async () => {
     if (activeRun || !selected.size) return;
     if (pageHasOpenConfirmation()) {
-      report("Cierra el menú o diálogo abierto antes de empezar.", true);
+      report("Close the open menu or dialog before starting.", true);
       return;
     }
 
     const queue = chats.filter(chat => selected.has(chat.key));
-    if (!confirm(`¿Borrar ${queue.length} ${queue.length === 1 ? "chat" : "chats"} de ${provider.name}? El borrado es permanente.`)) return;
+    if (!confirm(`Delete ${queue.length} ${queue.length === 1 ? "chat" : "chats"} from ${provider.name}? Deletion is permanent.`)) return;
 
     activeRun = { stop: false };
     const runSelector = selector;
@@ -413,7 +413,7 @@
           continue;
         }
 
-        report(`Borrando: ${chat.title} · ${deleted} de ${queue.length} completados`);
+        report(`Deleting ${chat.title} · ${deleted} of ${queue.length} complete`);
         await removeChat(chat, runSelector, activeRun);
         selected.delete(chat.key);
         deleted++;
@@ -425,9 +425,9 @@
       activeRun = null;
       setRunning(false);
       scan();
-      const count = deleted === 1 ? "1 chat borrado." : `${deleted} chats borrados.`;
-      const skipped = omitted ? ` ${omitted} en la selección ya no coinciden con la lista.` : "";
-      const summary = cancelled ? `Borrado detenido. ${count}` : count;
+      const count = deleted === 1 ? "1 chat deleted." : `${deleted} chats deleted.`;
+      const skipped = omitted ? ` Skipped ${omitted} due to changes in the chat list.` : "";
+      const summary = cancelled ? `Cleanup stopped. ${count}` : count;
       report(`${summary}${skipped}${failure ? ` ${failure}` : ""}`, Boolean(failure));
       (ui.primary.disabled ? ui.refresh : ui.primary).focus();
     }

@@ -1,20 +1,24 @@
 # ai-chat-cleanup
 
-Un panel para seleccionar y borrar chats de ChatGPT, Claude y Gemini desde el navegador. El mismo script detecta el servicio y se ejecuta como un fragmento de Chrome DevTools.
+**English** · [Español](docs/README.es.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Français](docs/README.fr.md)
 
-## Cómo usarlo
+![Three paper chat bubbles with selection checkmarks next to a trash bin](docs/images/cover.webp)
 
-1. Inicia sesión en el servicio y abre la vista indicada abajo.
-2. Abre [`chat-cleanup.js`](chat-cleanup.js), pulsa **Raw** y copia el código.
-3. En DevTools, ve a **Fuentes → Fragmentos** (**Sources → Snippets**), crea un fragmento, pega el código y ejecútalo con **Ctrl + Enter** o **⌘ + Enter**. Puedes guardar el fragmento para volver a usarlo. [Guía de Chrome](https://developer.chrome.com/docs/devtools/javascript/snippets).
-4. En **Limpiar chats**, marca los chats que quieras borrar, pulsa **Borrar** y confirma. El borrado es permanente.
+Select and delete chats from ChatGPT, Claude, and Gemini in one browser panel. The script detects the service and runs as a Chrome DevTools snippet.
 
-| Servicio | Vista |
+## How to use it
+
+1. Sign in and open the view listed below.
+2. Open [`chat-cleanup.js`](chat-cleanup.js), click **Raw**, and copy the code.
+3. In Chrome DevTools, open **Sources → Snippets**. Create a snippet, paste the code, and run it with **Ctrl + Enter** or **⌘ + Enter**. Save the snippet to reuse it. [Chrome guide](https://developer.chrome.com/docs/devtools/javascript/snippets)
+4. In **Clean up chats**, select the chats you want to remove, click **Delete**, and confirm. Deletion is permanent.
+
+| Service | View |
 | --- | --- |
-| [ChatGPT](https://chatgpt.com/) | Barra lateral abierta. El panel omite el chat abierto y los fijados que detecta. |
-| [Claude](https://claude.ai/) | **Chats and tasks** desplegado o la tabla de Recientes abierta. |
-| [Gemini](https://gemini.google.com/app) | **Recientes** visible en la barra lateral. |
+| [ChatGPT](https://chatgpt.com/) | Open the sidebar. The panel skips the open chat and any pinned chats it detects. |
+| [Claude](https://claude.ai/) | Expand **Chats and tasks** or open the **Recents** table. |
+| [Gemini](https://gemini.google.com/app) | Expand **Recent** in the sidebar. |
 
-El panel muestra los chats cargados en la vista. Para encontrar más, desplázate por el historial y pulsa **Actualizar**. **Detener** interrumpe el lote antes de confirmar otro chat. Las confirmaciones ya enviadas pueden completarse.
+To see more chats, scroll through the service's history and click **Refresh**. **Stop** ends the batch before another chat is confirmed. Deletions already submitted can finish.
 
-Si falta un control o un chat confirmado sigue en la lista, el panel se detiene e indica el paso. En ChatGPT también se detiene si hay una opción adicional marcada en el diálogo de borrado, como la eliminación de archivos adjuntos. [Ayuda de ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt).
+The panel shows where it stopped if a control is missing or a deletion cannot be verified. In ChatGPT it also pauses if the confirmation dialog has an extra option selected, such as deleting attached files. [ChatGPT Help](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
