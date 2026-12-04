@@ -198,8 +198,8 @@
   host.setAttribute("lang", "es");
   host.style.cssText = "all:initial!important;position:fixed!important;z-index:2147483647!important;inset:auto 16px 16px auto!important;max-width:calc(100vw - 32px)!important";
   const root = host.attachShadow({ mode: "open" });
-  root.innerHTML = `
-    <style>
+  const style = document.createElement("style");
+  style.textContent = `
       *, *::before, *::after { box-sizing: border-box; }
       [hidden] { display: none !important; }
       .panel {
@@ -270,31 +270,37 @@
         .status[data-error] { color: #ffb6a9; }
         :focus-visible { outline-color: #ffd1a9; }
       }
-    </style>
-    <section class="panel" aria-labelledby="heading">
-      <header>
-        <div><h2 id="heading" tabindex="-1">Limpiar chats</h2><p class="provider"></p></div>
-        <button class="close" type="button" aria-label="Cerrar panel">×</button>
-      </header>
-      <div class="toolbar">
-        <label><input class="all" type="checkbox"> Seleccionar todos</label>
-        <button class="refresh" type="button">Actualizar</button>
-      </div>
-      <div class="list" role="group" aria-label="Chats detectados"></div>
-      <p class="empty" hidden></p>
-      <footer>
-        <p class="status" role="status" aria-live="polite"></p>
-        <button class="primary" type="button">Borrar selección</button>
-        <button class="stop" type="button" hidden>Detener</button>
-      </footer>
-    </section>`;
+  `;
 
-  const ui = Object.fromEntries(
-    ["provider", "close", "toolbar", "all", "refresh", "list", "empty", "status", "primary", "stop"]
-      .map(name => [name, root.querySelector(`.${name}`)])
-  );
-  ui.provider.textContent = provider.name;
-  ui.empty.textContent = provider.locationHint;
+  function element(tag, attributes, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    node.append(...children);
+    return node;
+  }
+
+  const all = element("input", { class: "all", type: "checkbox" });
+  const refresh = element("button", { class: "refresh", type: "button" }, "Actualizar");
+  const ui = {
+    all,
+    refresh,
+    close: element("button", { class: "close", type: "button", "aria-label": "Cerrar panel" }, "×"),
+    toolbar: element("div", { class: "toolbar" },
+      element("label", {}, all, " Seleccionar todos"), refresh),
+    list: element("div", { class: "list", role: "group", "aria-label": "Chats detectados" }),
+    empty: element("p", { class: "empty", hidden: "" }, provider.locationHint),
+    status: element("p", { class: "status", role: "status", "aria-live": "polite" }),
+    primary: element("button", { class: "primary", type: "button" }, "Borrar selección"),
+    stop: element("button", { class: "stop", type: "button", hidden: "" }, "Detener"),
+  };
+  const heading = element("h2", { id: "heading", tabindex: "-1" }, "Limpiar chats");
+  const header = element("header", {},
+    element("div", {}, heading, element("p", { class: "provider" }, provider.name)),
+    ui.close);
+  const footer = element("footer", {}, ui.status, ui.primary, ui.stop);
+  const panel = element("section", { class: "panel", "aria-labelledby": "heading" },
+    header, ui.toolbar, ui.list, ui.empty, footer);
+  root.append(style, panel);
 
   let selector = provider.rows;
   let chats = [];
@@ -429,5 +435,5 @@
 
   document.body.append(host);
   scan();
-  root.querySelector("h2").focus({ preventScroll: true });
+  heading.focus({ preventScroll: true });
 })();
