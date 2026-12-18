@@ -22,3 +22,13 @@ Select and delete chats from ChatGPT, Claude, and Gemini in one browser panel. T
 To see more chats, scroll through the service's history and click **Refresh**. **Stop** ends the batch before another chat is confirmed. Deletions already submitted can finish.
 
 The panel shows where it stopped if a control is missing or a deletion cannot be verified. In ChatGPT it also pauses if the confirmation dialog has an extra option selected, such as deleting attached files. [ChatGPT Help](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+
+The panel works with ChatGPT, Claude, and Gemini in English, Spanish, French, or Portuguese. In other languages it stops before deleting anything because it cannot find the Delete option.
+
+## Disclaimer
+
+ai-chat-cleanup is not affiliated with OpenAI, Anthropic, or Google. The script clicks through each service's interface, so it can stop working when that interface changes. Read the code before you run it in DevTools. You use it at your own risk.
+
+## License
+
+[MIT](LICENSE)

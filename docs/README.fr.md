@@ -22,3 +22,13 @@ Sélectionnez et supprimez des conversations de ChatGPT, Claude et Gemini depuis
 Pour afficher davantage de conversations, faites défiler l’historique du service et cliquez sur **Refresh**. **Stop** interrompt la suppression avant de confirmer une autre conversation. Les suppressions déjà demandées peuvent se terminer.
 
 Le panneau indique à quelle étape il s’est arrêté si une commande est introuvable ou si une suppression n’a pas pu être vérifiée. Dans ChatGPT, il s’arrête également si une option supplémentaire est cochée dans la boîte de dialogue, par exemple la suppression des fichiers joints. [Aide de ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+
+Le panneau fonctionne avec ChatGPT, Claude et Gemini en anglais, en espagnol, en français ou en portugais. Dans une autre langue, il s’arrête avant toute suppression, faute de trouver l’option de suppression.
+
+## Avertissement
+
+ai-chat-cleanup n’est affilié ni à OpenAI, ni à Anthropic, ni à Google. Le script clique dans l’interface de chaque service : il peut cesser de fonctionner si cette interface change. Lisez le code avant de l’exécuter dans les outils de développement. Vous l’utilisez à vos propres risques.
+
+## Licence
+
+[MIT](../LICENSE)

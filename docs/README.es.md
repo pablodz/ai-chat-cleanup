@@ -22,3 +22,13 @@ Selecciona y borra chats de ChatGPT, Claude y Gemini desde un mismo panel del na
 Para ver más chats, desplázate por el historial del servicio y pulsa **Refresh**. **Stop** detiene el lote antes de confirmar otro chat. Los borrados ya enviados pueden completarse.
 
 El panel indica en qué paso se detuvo si falta un control o no se puede verificar un borrado. En ChatGPT también se detiene si hay una opción adicional marcada en el diálogo, como eliminar los archivos adjuntos. [Ayuda de ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+
+El panel funciona con ChatGPT, Claude y Gemini en inglés, español, francés o portugués. En otros idiomas se detiene antes de borrar nada porque no encuentra la opción de borrado.
+
+## Aviso
+
+ai-chat-cleanup no está afiliado a OpenAI, Anthropic ni Google. El script hace clic en la interfaz de cada servicio, así que puede dejar de funcionar cuando esa interfaz cambie. Lee el código antes de ejecutarlo en DevTools. Lo usas bajo tu propia responsabilidad.
+
+## Licencia
+
+[MIT](../LICENSE)
