@@ -9,7 +9,9 @@
   }
 
   const actions = 'button[aria-label^="More options for "]';
-  const claudeTable = `tr[data-hoverable]:has(${actions})`;
+  // Claude translates the label of its options button. Any menu button in the row is the fallback.
+  const menuTrigger = 'button[aria-haspopup="menu"]';
+  const claudeTable = `tr[data-hoverable]:has(${actions}), tr[data-hoverable]:has(a[data-primary]):has(${menuTrigger})`;
   const providers = {
     "chatgpt.com": {
       name: "ChatGPT",
@@ -28,6 +30,7 @@
       table: claudeTable,
       link: 'a[data-primary], a[data-row-main-button][href^="/chat/"]',
       menuButton: actions,
+      menuFallback: menuTrigger,
       key: "data-row-key",
       deleteItem: '[data-testid="delete-chat-trigger"]',
     },
@@ -37,12 +40,12 @@
       rows: 'gem-nav-list-item[data-test-id="conversation"]',
       link: 'a[href^="/app/"]',
       title: '[data-test-id="conversation-title"], .conversation-title, .gds-label-l',
-      menuButton: 'button[data-test-id="actions-menu-button"], button[aria-label*="Más opciones"], button[aria-label*="More options"]',
+      menuButton: 'button[data-test-id="actions-menu-button"], button[aria-label*="options"], button[aria-label*="opciones"], button[aria-label*="opções"]',
       key: "data-conversation-id",
       revealMenu: true,
       deleteItem: ".mat-mdc-menu-item, .mat-menu-item",
       dialog: "mat-dialog-actions",
-      confirmLabel: /^(?:confirm|confirmar)$/i,
+      confirmLabel: /^(?:confirm|confirmar|confirmer)$/i,
     },
   };
   const domain = location.hostname;
@@ -80,7 +83,7 @@
       const link = row.querySelector(provider.link);
       if (provider.pointerMenu && (!link || link.pathname === location.pathname ||
           row.closest('[data-section="pinned"], [data-testid="pinned-chats"]') ||
-          row.querySelector('[aria-label="Unpin chat"], [aria-label="Desfijar chat"]'))) continue;
+          row.querySelector('[aria-label^="Unpin"], [aria-label^="Desfijar"], [aria-label^="Désépingler"], [aria-label^="Desafixar"]'))) continue;
 
       const title = label(link || (provider.title && row.querySelector(provider.title)) || row);
       const key = chatKey(row, link);
@@ -91,8 +94,9 @@
 
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   const stopped = Symbol("stopped");
-  const deleteText = /^(?:delete|eliminar|borrar)(?: (?:this |este |esta )?(?:chat|conversation|conversación))?$/i;
-  const dialogText = /\b(?:delete|eliminar|borrar|permanently deleted|eliminará|borrará)\b/i;
+  // Menu and dialog labels in English, Spanish, French, and Portuguese.
+  const deleteText = /^(?:delete|eliminar|borrar|supprimer|excluir|apagar)(?: (?:this |este |esta |la |le |o |a )?(?:chat|conversation|conversación|discussion|conversa|conversação))?$/i;
+  const dialogText = /\b(?:delete|eliminar|borrar|supprim\w*|exclu(?:ir|íd[ao])|apag\w*|permanently deleted|eliminará|borrará)\b/i;
   const menuSelector = '[role="menuitem"], [role="menu"] button';
   const deleteSelector = [menuSelector, provider.deleteItem].filter(Boolean).join(", ");
   const modalSelector = '[role="dialog"], [role="alertdialog"], mat-dialog-container';
@@ -146,7 +150,8 @@
     }
 
     const menuButton = await waitFor(() => {
-      const button = chat.row.querySelector(provider.menuButton);
+      const button = chat.row.querySelector(provider.menuButton) ||
+        (provider.menuFallback && chat.row.querySelector(provider.menuFallback));
       return actionable(button) ? button : null;
     }, "The chat options button did not appear.", run);
 

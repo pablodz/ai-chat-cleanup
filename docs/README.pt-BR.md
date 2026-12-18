@@ -22,3 +22,13 @@ Selecione e exclua conversas do ChatGPT, Claude e Gemini em um único painel do 
 Para ver mais conversas, role o histórico do serviço e clique em **Refresh**. **Stop** interrompe a operação antes de confirmar outra exclusão. As exclusões já enviadas podem ser concluídas.
 
 O painel indica em qual etapa parou se um controle estiver ausente ou se não for possível verificar uma exclusão. No ChatGPT, ele também para se uma opção adicional estiver marcada na caixa de confirmação, como excluir os arquivos anexados. [Ajuda do ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+
+O painel funciona com ChatGPT, Claude e Gemini em inglês, espanhol, francês ou português. Em outros idiomas, ele para antes de excluir qualquer conversa porque não encontra a opção de exclusão.
+
+## Aviso
+
+O ai-chat-cleanup não tem vínculo com a OpenAI, a Anthropic nem o Google. O script clica na interface de cada serviço, então pode parar de funcionar quando essa interface mudar. Leia o código antes de executá-lo no DevTools. O uso é por sua conta e risco.
+
+## Licença
+
+[MIT](../LICENSE)
