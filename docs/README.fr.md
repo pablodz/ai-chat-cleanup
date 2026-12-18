@@ -15,15 +15,15 @@ Sélectionnez et supprimez des conversations de ChatGPT, Claude et Gemini depuis
 
 | Service | Vue |
 | --- | --- |
-| [ChatGPT](https://chatgpt.com/) | Ouvrez la barre latérale. Le panneau ignore la conversation ouverte et les conversations épinglées qu’il détecte. |
+| [ChatGPT](https://chatgpt.com/) | Ouvrez n’importe quelle page. Le panneau liste toutes vos conversations, y compris celles de Codex, avec la même API que l’application web. Il ignore la conversation ouverte et les conversations épinglées. |
 | [Claude](https://claude.ai/) | Développez **Chats and tasks** ou ouvrez le tableau des conversations récentes (**Recents**). |
 | [Gemini](https://gemini.google.com/app) | Développez **Récentes** dans la barre latérale. |
 
 Pour afficher davantage de conversations, faites défiler l’historique du service et cliquez sur **Refresh**. **Stop** interrompt la suppression avant de confirmer une autre conversation. Les suppressions déjà demandées peuvent se terminer.
 
-Le panneau indique à quelle étape il s’est arrêté si une commande est introuvable ou si une suppression n’a pas pu être vérifiée. Dans ChatGPT, il s’arrête également si une option supplémentaire est cochée dans la boîte de dialogue, par exemple la suppression des fichiers joints. [Aide de ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+Le panneau indique à quelle étape il s’est arrêté si une commande est introuvable ou si une suppression n’a pas pu être vérifiée. Dans ChatGPT, les fichiers envoyés ou créés dans une conversation supprimée sont conservés. [Aide de ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
 
-Le panneau fonctionne avec ChatGPT, Claude et Gemini en anglais, en espagnol, en français ou en portugais. Dans une autre langue, il s’arrête avant toute suppression, faute de trouver l’option de suppression.
+Avec ChatGPT, le panneau fonctionne dans toutes les langues. Avec Claude et Gemini, il fonctionne en anglais, en espagnol, en français ou en portugais. Dans une autre langue, il s’arrête avant toute suppression, faute de trouver l’option de suppression.
 
 ## Avertissement
 

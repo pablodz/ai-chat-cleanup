@@ -15,15 +15,15 @@ Select and delete chats from ChatGPT, Claude, and Gemini in one browser panel. T
 
 | Service | View |
 | --- | --- |
-| [ChatGPT](https://chatgpt.com/) | Open the sidebar. The panel skips the open chat and any pinned chats it detects. |
+| [ChatGPT](https://chatgpt.com/) | Open any page. The panel lists all your chats, including Codex chats, through the same API the web app uses. It skips the open chat and pinned chats. |
 | [Claude](https://claude.ai/) | Expand **Chats and tasks** or open the **Recents** table. |
 | [Gemini](https://gemini.google.com/app) | Expand **Recent** in the sidebar. |
 
 To see more chats, scroll through the service's history and click **Refresh**. **Stop** ends the batch before another chat is confirmed. Deletions already submitted can finish.
 
-The panel shows where it stopped if a control is missing or a deletion cannot be verified. In ChatGPT it also pauses if the confirmation dialog has an extra option selected, such as deleting attached files. [ChatGPT Help](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+The panel shows where it stopped if a control is missing or a deletion cannot be verified. In ChatGPT, files uploaded to or created in a deleted chat are kept. [ChatGPT Help](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
 
-The panel works with ChatGPT, Claude, and Gemini in English, Spanish, French, or Portuguese. In other languages it stops before deleting anything because it cannot find the Delete option.
+With ChatGPT the panel works in any language. With Claude and Gemini it works in English, Spanish, French, or Portuguese. In other languages it stops before deleting anything because it cannot find the Delete option.
 
 ## Disclaimer
 
