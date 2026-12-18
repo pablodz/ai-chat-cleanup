@@ -15,15 +15,15 @@ Selecione e exclua conversas do ChatGPT, Claude e Gemini em um único painel do 
 
 | Serviço | Área |
 | --- | --- |
-| [ChatGPT](https://chatgpt.com/) | Abra a barra lateral. O painel ignora a conversa aberta e as conversas fixadas que detectar. |
+| [ChatGPT](https://chatgpt.com/) | Abra qualquer página. O painel lista todas as suas conversas, incluindo as do Codex, com a mesma API que o app web usa. Ele ignora a conversa aberta e as conversas fixadas. |
 | [Claude](https://claude.ai/) | Expanda **Chats and tasks** ou abra a tabela de conversas recentes (**Recents**). |
 | [Gemini](https://gemini.google.com/app) | Expanda **Recentes** na barra lateral. |
 
 Para ver mais conversas, role o histórico do serviço e clique em **Refresh**. **Stop** interrompe a operação antes de confirmar outra exclusão. As exclusões já enviadas podem ser concluídas.
 
-O painel indica em qual etapa parou se um controle estiver ausente ou se não for possível verificar uma exclusão. No ChatGPT, ele também para se uma opção adicional estiver marcada na caixa de confirmação, como excluir os arquivos anexados. [Ajuda do ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
+O painel indica em qual etapa parou se um controle estiver ausente ou se não for possível verificar uma exclusão. No ChatGPT, os arquivos enviados ou criados em uma conversa excluída são mantidos. [Ajuda do ChatGPT](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
 
-O painel funciona com ChatGPT, Claude e Gemini em inglês, espanhol, francês ou português. Em outros idiomas, ele para antes de excluir qualquer conversa porque não encontra a opção de exclusão.
+Com o ChatGPT, o painel funciona em qualquer idioma. Com Claude e Gemini, funciona em inglês, espanhol, francês ou português. Em outros idiomas, ele para antes de excluir qualquer conversa porque não encontra a opção de exclusão.
 
 ## Aviso
 

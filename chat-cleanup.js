@@ -15,13 +15,9 @@
   const providers = {
     "chatgpt.com": {
       name: "ChatGPT",
-      locationHint: "Open the sidebar. Scroll through your history and refresh the list to see more chats.",
-      rows: "[data-sidebar-chatgpt-conversation-key]",
-      link: 'a[href*="/c/"]',
-      menuButton: 'button[aria-label="Chat actions"], button[aria-label="Acciones del chat"], button[data-testid$="-options"]',
-      key: "data-sidebar-chatgpt-conversation-key",
-      pointerMenu: true,
-      protectFiles: true,
+      locationHint: "No chats found. Click Refresh to try again.",
+      // ChatGPT's sidebar markup changes often, so the panel uses the same API as the web app.
+      api: true,
     },
     "claude.ai": {
       name: "Claude",
@@ -81,10 +77,6 @@
       if (visibleOnly && !visible(row)) continue;
 
       const link = row.querySelector(provider.link);
-      if (provider.pointerMenu && (!link || link.pathname === location.pathname ||
-          row.closest('[data-section="pinned"], [data-testid="pinned-chats"]') ||
-          row.querySelector('[aria-label^="Unpin"], [aria-label^="Desfijar"], [aria-label^="Désépingler"], [aria-label^="Desafixar"]'))) continue;
-
       const title = label(link || (provider.title && row.querySelector(provider.title)) || row);
       const key = chatKey(row, link);
       if (!chats.has(key)) chats.set(key, { key, row, title: title || "Untitled chat" });
@@ -159,11 +151,6 @@
       throw new Error("Close the open menu or dialog and try again.");
     }
 
-    if (provider.pointerMenu) {
-      menuButton.dispatchEvent(new PointerEvent("pointerdown", {
-        bubbles: true, cancelable: true, pointerType: "mouse", button: 0, buttons: 1,
-      }));
-    }
     menuButton.click();
 
     const item = await waitFor(() => {
@@ -179,10 +166,6 @@
       return buttons.size === 1 ? buttons.entries().next().value : null;
     }, "The confirmation dialog did not appear.", run);
 
-    if (provider.protectFiles && dialog.querySelector('input[type="checkbox"]:checked, [role="checkbox"][aria-checked="true"]')) {
-      throw new Error("Review the additional option selected in the dialog before confirming deletion.");
-    }
-
     button.click();
     let absentSince;
     await waitFor(() => {
@@ -196,6 +179,48 @@
       absentSince ??= performance.now();
       return performance.now() - absentSince >= 150;
     }, "Deletion was submitted. Check the chat list and any open confirmation dialog.");
+  }
+
+  let session;
+
+  async function apiFetch(path, options = {}) {
+    if (!session) {
+      const response = await fetch("/api/auth/session", { credentials: "include" });
+      session = response.ok ? await response.json() : null;
+    }
+    if (!session?.accessToken) {
+      session = null;
+      throw new Error(`Sign in to ${provider.name} and try again.`);
+    }
+    const headers = { authorization: `Bearer ${session.accessToken}` };
+    if (session.account?.id) headers["chatgpt-account-id"] = session.account.id;
+    return fetch(`/backend-api${path}`, { ...options, credentials: "include", headers });
+  }
+
+  async function listApiChats() {
+    const current = location.pathname.match(/\/c\/([\w-]+)/)?.[1];
+    const found = new Map();
+    for (let offset = 0, page = 0; page < 100; page++) {
+      const response = await apiFetch(`/conversations?offset=${offset}&limit=100&order=updated&is_archived=false`);
+      if (!response.ok) throw new Error(`${provider.name} returned ${response.status} while listing chats.`);
+      const items = (await response.json()).items || [];
+      if (!items.length) break;
+      offset += items.length;
+      for (const item of items) {
+        // Skip the open chat and pinned chats, as the sidebar flow did.
+        if (item.id === current || item.pinned_time || found.has(item.id)) continue;
+        found.set(item.id, { key: item.id, title: normalize(item.title) || "Untitled chat" });
+      }
+    }
+    return [...found.values()];
+  }
+
+  async function deleteApiChat(chat) {
+    // Without the artifact flags, files uploaded to or created in the chat are kept.
+    const response = await apiFetch(`/conversation/id/${encodeURIComponent(chat.key)}`, { method: "DELETE" });
+    if (!response.ok && response.status !== 404) {
+      throw new Error(`${provider.name} returned ${response.status} while deleting ${chat.title}.`);
+    }
   }
 
   const host = document.createElement("div");
@@ -358,9 +383,24 @@
     updateSelection();
   }
 
-  function scan() {
-    selector = provider.table && elements(document, provider.table).some(visible) ? provider.table : provider.rows;
-    chats = getChats(selector);
+  async function scan() {
+    if (provider.api) {
+      ui.refresh.disabled = true;
+      report("Loading chats…");
+      try {
+        chats = await listApiChats();
+      } catch (error) {
+        chats = [];
+        renderChats();
+        report(error.message, true);
+        return;
+      } finally {
+        ui.refresh.disabled = false;
+      }
+    } else {
+      selector = provider.table && elements(document, provider.table).some(visible) ? provider.table : provider.rows;
+      chats = getChats(selector);
+    }
     const keys = new Set(chats.map(chat => chat.key));
     for (const key of selected) if (!keys.has(key)) selected.delete(key);
     renderChats();
@@ -392,7 +432,7 @@
 
   ui.primary.addEventListener("click", async () => {
     if (activeRun || !selected.size) return;
-    if (pageHasOpenConfirmation()) {
+    if (!provider.api && pageHasOpenConfirmation()) {
       report("Close the open menu or dialog before starting.", true);
       return;
     }
@@ -411,6 +451,13 @@
     try {
       for (const target of queue) {
         if (activeRun.stop) break;
+        if (provider.api) {
+          report(`Deleting ${target.title} · ${deleted} of ${queue.length} complete`);
+          await deleteApiChat(target);
+          selected.delete(target.key);
+          deleted++;
+          continue;
+        }
         const chat = getChats(runSelector).find(candidate => candidate.key === target.key);
         if (!chat || chat.title !== target.title) {
           omitted++;
@@ -429,7 +476,7 @@
       const cancelled = activeRun.stop;
       activeRun = null;
       setRunning(false);
-      scan();
+      await scan();
       const count = deleted === 1 ? "1 chat deleted." : `${deleted} chats deleted.`;
       const skipped = omitted ? ` Skipped ${omitted} due to changes in the chat list.` : "";
       const summary = cancelled ? `Cleanup stopped. ${count}` : count;
